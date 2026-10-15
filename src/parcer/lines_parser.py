@@ -85,7 +85,7 @@ class LinesParser:
 
             # Ссылка на линию с названием
             a_tag = row.find_element(By.CLASS_NAME, 'champs__champ-name')
-            line_id = get_id(a_tag, 'ts=24')
+            line_id = get_id(a_tag)
             # Поиск конкретной линии, если есть
             if only_id and line_id != only_id: continue
 

@@ -20,7 +20,7 @@ url: str = 'line/soccer?ts=24'
 
 class Main:
     """Основной класс программы"""
-    __page: Page
+    __page: Page | None = None
     __conf: Config
     __region: RegionEnum
     __log: Logger
@@ -69,11 +69,13 @@ class Main:
             time.sleep(1)
         except Exception: # pylint: disable=broad-except
             self.__print_error()
-            filename = os.path.join(LOGS_FOLDER_NAME, get_filename() + '_error_screen.png')
-            self.__page.get_screenshot(filename)
+            # Страницы может не быть, если она не загрузилась
+            if self.__page is not None:
+                filename = os.path.join(LOGS_FOLDER_NAME, get_filename() + '_error_screen.png')
+                self.__page.get_screenshot(filename)
             raise
         finally:
-            self.__page.close()
+            if self.__page is not None: self.__page.close()
             self.__log.close_file()
             end_time = datetime.now()
             self.__log.print('Конец: ' + self.__region_name.capitalize() + f" в {datetime.now()}", True)

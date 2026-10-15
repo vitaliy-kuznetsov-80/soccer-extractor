@@ -32,7 +32,9 @@ def get_id(tag: WebElement, end_str: str = '') -> str:
     """Последний Id в тэге - a"""
     a_tag = tag.get_attribute('href')
     if a_tag:
-        return re.search('/soccer/(.*)' + end_str, a_tag).group(1)[:-1].strip()
+        search = re.search('/soccer/(.*)' + end_str, a_tag)
+        group = search.group(1)
+        return group.strip()
     return ''
 
 def get_yesterday() -> datetime:

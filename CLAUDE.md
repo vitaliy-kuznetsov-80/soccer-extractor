@@ -66,7 +66,7 @@ assets/
 
 ## Стек
 
-- **Python 3.6+**
+- **Python 3.14+**
 - **Selenium 4.41** — браузерная автоматизация (Chrome)
 - **xlwt / xlrd / xlutils** — работа с `.xls`
 - **schedule** — планировщик задач

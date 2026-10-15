@@ -176,6 +176,7 @@ class Page:
         for attempt in range(3):
             try:
                 self.drv = webdriver.Chrome(options)
+                break # Драйвер получен, повторы не нужны
             except Exception as e:
                 self.log.print('Ошибка получения драйвера. Таймаут')
                 if attempt < 2:
@@ -212,6 +213,8 @@ class Page:
     def __config_browser() -> Options:
         """Конфигурация браузера"""
         options = webdriver.ChromeOptions()
+        # Не ждать полной загрузки ресурсов, достаточно DOMContentLoaded
+        options.page_load_strategy = 'eager'
         # Опции оптимизации загрузки
         options.add_argument('-no-sandbox')
         options.add_argument('--disable-gpu')

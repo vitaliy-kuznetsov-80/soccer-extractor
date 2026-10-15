@@ -61,7 +61,7 @@ class GamesParser:
             game_date = date1
             for row in rows:
                 # Получение полного Id игры (для лога и отладки)
-                game_full_id = get_id(row.find_element(By.TAG_NAME, 'a'), 'ts=24')
+                game_full_id = get_id(row.find_element(By.TAG_NAME, 'a'))
                 # Поиск конкретной игры, если есть
                 if only_id and game_full_id != only_id:
                     continue
@@ -174,7 +174,7 @@ class GamesParser:
             first_row_date2 = date_list[1].find_element(By.XPATH, 'following-sibling::*[1]')
             # Id игры после смены даты
             a_tag = first_row_date2.find_element(By.CLASS_NAME, 'line-event__name')
-            game_id_date2 = get_id(a_tag, 'ts=24')
+            game_id_date2 = get_id(a_tag)
 
         return today_date, tomorrow_date, game_id_date2
 
