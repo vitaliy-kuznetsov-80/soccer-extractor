@@ -64,6 +64,15 @@ class ExcelManager:
             if game_id and (not result_1 or not result_2): rows.append((row_index, game_id))
         return rows
 
+    def get_game_ids(self, region_name: str) -> set[str]:
+        """Id игр региона, уже записанных в файл"""
+        game_ids: set[str] = set()
+        for row_index in range(2, self.__wb_sheet.nrows):
+            game_id = str(self.__wb_sheet.cell_value(row_index, 0))
+            region = str(self.__wb_sheet.cell_value(row_index, 1))
+            if game_id and region == region_name: game_ids.add(game_id)
+        return game_ids
+
     def save(self):
         self.__wb.save(self.__filename)
 

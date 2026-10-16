@@ -26,6 +26,7 @@ class GamesParser:
     __region_name: str
     __first_row: int
     __em: ExcelManager
+    __saved_game_ids: set[str]
 
     def __init__(self, parce_result: ParceResultsDto):
         self.__parce_result = parce_result
@@ -35,6 +36,7 @@ class GamesParser:
         self.__log = parce_result.log
         self.__em = ExcelManager()
         self.__first_row = 0
+        self.__saved_game_ids = set()
 
     @property
     def parce_result(self) -> ParceResultsDto:
@@ -64,6 +66,11 @@ class GamesParser:
                 game_full_id = get_id(row.find_element(By.TAG_NAME, 'a'), '?')
                 # Поиск конкретной игры, если есть
                 if only_id and game_full_id != only_id:
+                    continue
+
+                # Пропуск игр, уже сохранённых в Excel (повторный запуск после ошибки)
+                if game_full_id in self.__saved_game_ids:
+                    self.__log.print(game_full_id + ' уже сохранена. Пропуск')
                     continue
 
                 # Скролл к игре
@@ -120,6 +127,9 @@ class GamesParser:
                     save_result_dto = self._parse_game(row)
                     pp.save_to_excel(save_result_dto, self.__em)
 
+                # Сохраняем Excel после каждой игры, чтобы при ошибке собранные игры не терялись
+                self.__em.save()
+
                 # Закрываем игру
                 self.__page.click(button_play)
                 # Ожидаем закрытия (отсутствие класса dops)
@@ -140,6 +150,7 @@ class GamesParser:
         if excel_filename:
             self.__em.load_excel(excel_filename)
             self.__first_row = self.__em.get_row_count()
+            self.__saved_game_ids = self.__em.get_game_ids(self.__region_name)
         else:
             self.__em.init_excel('template.xls', day_offset)
             self.__first_row = 2
