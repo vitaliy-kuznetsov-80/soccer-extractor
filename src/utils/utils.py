@@ -32,8 +32,13 @@ def get_id(tag: WebElement, end_str: str = '') -> str:
     """Последний Id в тэге - a"""
     a_tag = tag.get_attribute('href')
     if a_tag:
-        search = re.search('/soccer/(.*)' + end_str, a_tag)
+        search = re.search('/soccer/(.*)', a_tag)
         group = search.group(1)
+        # Обрезаем строку до начала end_str, если он передан и найден
+        if end_str:
+            end_index = group.find(end_str)
+            if end_index != -1:
+                group = group[:end_index]
         return group.strip()
     return ''
 

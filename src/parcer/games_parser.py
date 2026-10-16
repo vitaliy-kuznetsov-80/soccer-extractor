@@ -61,7 +61,7 @@ class GamesParser:
             game_date = date1
             for row in rows:
                 # Получение полного Id игры (для лога и отладки)
-                game_full_id = get_id(row.find_element(By.TAG_NAME, 'a'))
+                game_full_id = get_id(row.find_element(By.TAG_NAME, 'a'), '?')
                 # Поиск конкретной игры, если есть
                 if only_id and game_full_id != only_id:
                     continue
