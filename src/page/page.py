@@ -1,3 +1,5 @@
+"""Обёртка над Selenium WebDriver"""
+
 import time
 
 from selenium import webdriver
@@ -14,6 +16,7 @@ from src.utils import Config
 from src.utils.utils import BASE_URL
 
 def click_in_list_by_text(elements: list[WebElement], text: str) -> None:
+    """Клик по элементу списка, содержащему текст `text`"""
     result = False
     for element in elements:
         if text.lower() in element.text.lower():
@@ -30,11 +33,15 @@ class Page:
     drv: WebDriver
     container: WebElement
     conf: Config
+    __main_tab_handle: str | None
+    __second_tab_handle: str | None
 
     def __init__(self, url: str, conf: Config, log: Logger):
         self.url = BASE_URL + url
         self.log = log
         self.conf = conf
+        self.__main_tab_handle = None
+        self.__second_tab_handle = None
 
         self.log.print('Парсинг: ' + url)
 
@@ -42,6 +49,7 @@ class Page:
         if not result: raise TimeoutException('Не удалось получить страницу')
 
     def init(self, ready_content_class: str) -> None:
+        """Подготовка страницы: диалоги, часовой пояс, контейнер игр"""
         self._close_dialogs()  # Закрытие диалогов
         self._set_region_by_name('москва') # Выбор часового пояса МСК
         self._get_container()  # Получение контейнера для игр
@@ -55,27 +63,51 @@ class Page:
         """Клик по элементу"""
         self.drv.execute_script("arguments[0].click();", element)
 
+    def open_second_tab(self) -> None:
+        """Открытие второй вкладки для чтения страниц отдельных игр (один раз за запуск).
+        Основная вкладка остаётся активной после вызова — переключение на вторую вкладку
+        происходит только в navigate_second_tab()"""
+        self.__main_tab_handle = self.drv.current_window_handle
+        # Команда уровня WebDriver, а не JS window.open() — не блокируется блокировщиком всплывающих окон страницы
+        self.drv.switch_to.new_window('tab')
+        self.__second_tab_handle = self.drv.current_window_handle
+        self.switch_to_main_tab()
+        self.log.print('Вторая вкладка открыта')
+
+    def switch_to_main_tab(self) -> None:
+        """Переключение на основную вкладку (список линии)"""
+        self.drv.switch_to.window(self.__main_tab_handle)
+
+    def switch_to_second_tab(self) -> None:
+        """Переключение на вторую вкладку (страница игры)"""
+        self.drv.switch_to.window(self.__second_tab_handle)
+
+    def navigate_second_tab(self, url: str) -> None:
+        """Переход по `url` во второй вкладке"""
+        self.switch_to_second_tab()
+        self.drv.get(url)
+
     def wait(self, find_by: str, find_element: str, timeout:  int | None = None) -> None:
+        """Ожидание появления элемента"""
         if timeout is None: timeout = self.conf.element_load_timeout
 
-        """Поиск элемента"""
         located = ec.presence_of_element_located((find_by, find_element))
         try:
             WebDriverWait(self.drv, timeout).until(located)
-        except TimeoutException:
+        except TimeoutException as exc:
             self.log.print('Не удалось найти: ' + find_element)
-            raise TimeoutException('Не удалось найти: ' + find_element)
+            raise TimeoutException('Не удалось найти: ' + find_element) from exc
 
     def wait_disappear(self, find_by: str, find_element: str, timeout:  int | None = None) -> None:
+        """Ожидание скрытия элемента"""
         if timeout is None: timeout = self.conf.element_load_timeout
 
-        """Поиск элемента"""
         located = ec.invisibility_of_element_located((find_by, find_element))
         try:
             WebDriverWait(self.drv, timeout).until(located)
-        except TimeoutException:
+        except TimeoutException as exc:
             self.log.print('Элемент не скрылся: ' + find_element)
-            raise TimeoutException('Элемент не скрылся: ' + find_element)
+            raise TimeoutException('Элемент не скрылся: ' + find_element) from exc
 
     def get_screenshot(self, filename: str) -> None:
         """Снятие скриншота"""
@@ -175,9 +207,9 @@ class Page:
         # Получение драйвера Chrome 3 раза с периодом 1 сек
         for attempt in range(3):
             try:
-                self.drv = webdriver.Chrome(options)
+                self.drv = webdriver.Chrome(options) # pylint: disable=not-callable
                 break # Драйвер получен, повторы не нужны
-            except Exception as e:
+            except Exception as e: # pylint: disable=broad-except
                 self.log.print('Ошибка получения драйвера. Таймаут')
                 if attempt < 2:
                     time.sleep(1)

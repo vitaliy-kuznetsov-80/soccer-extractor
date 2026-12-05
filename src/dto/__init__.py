@@ -1,3 +1,5 @@
+"""Модели данных"""
+
 from .game_dto import GameDto
 from .parce_results_dto import ParceResultsDto
 from .mb_dto import MB

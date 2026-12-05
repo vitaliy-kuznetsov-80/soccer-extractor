@@ -9,6 +9,7 @@ from src.utils import clean_text
 
 @dataclass
 class HeaderLine:
+    """Коэффициенты из строки заголовка игры"""
     outcome_1: str | None = None
     outcome_x: str | None = None
     outcome_2: str | None = None
@@ -25,6 +26,7 @@ class HeaderLine:
 
     @staticmethod
     def parse(row: WebElement) -> HeaderLine:
+        """Парсинг строки заголовка игры"""
         # Div линии заголовка
         div_line_div = row.find_element(By.CLASS_NAME, "line-event__main-bets")
 

@@ -1,3 +1,5 @@
+"""Утилиты"""
+
 from .utils import *
 from .config import Config
 from .logger import Logger

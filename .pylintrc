@@ -9,4 +9,6 @@ logging-format-style=new
 max-locals=20
 max-statements=50
 max-args=4
-too-few-public-methods=disable
+
+[MESSAGES CONTROL]
+disable=too-few-public-methods

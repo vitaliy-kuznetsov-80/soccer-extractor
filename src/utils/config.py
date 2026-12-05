@@ -1,3 +1,5 @@
+"""Загрузка конфигурации appsettings.json / appsettings.local.json"""
+
 from pathlib import Path
 import json5
 
@@ -6,6 +8,7 @@ PAGE_LOAD_TIMEOUT: str = 'page_load_timeout'
 ELEMENT_LOAD_TIMEOUT: str = 'element_load_timeout'
 RETRY_COUNT: str = 'retry_count'
 RETRY_PERIOD: str = 'retry_period'
+SHOW_WINDOW: str = 'show_window'
 LOG_IN_CONSOLE: str = 'log_in_console'
 LINES_LIMIT: str = 'lines_limit'
 ONLY_LINE_ID: str = 'only_line_id'
@@ -27,6 +30,7 @@ class Config:
     __element_load_timeout: int
     __retry_count: int
     __retry_period: int
+    __show_window: bool
     __log_in_console: bool
     __lines_limit: int
     __only_line_id: str
@@ -41,61 +45,81 @@ class Config:
 
     @property
     def page_load_timeout(self) -> float:
+        """Таймаут загрузки страницы, сек"""
         return self.__page_load_timeout
 
     @property
     def element_load_timeout(self) -> float:
+        """Таймаут ожидания элемента, сек"""
         return self.__element_load_timeout
 
     @property
+    def show_window(self) -> bool:
+        """Показывать окно прогресса при запуске региона"""
+        return self.__show_window
+
+    @property
     def log_in_console(self) -> bool:
+        """Логи в консоль (иначе в файл)"""
         return self.__log_in_console
 
     @property
     def lines_limit(self) -> int:
+        """Лимит линий, 0 - без лимита"""
         return self.__lines_limit
 
     @property
     def only_line_id(self) -> str:
+        """Id единственной линии для парсинга"""
         return self.__only_line_id
 
     @property
     def only_game_id(self) -> str:
+        """Id единственной игры для парсинга"""
         return self.__only_game_id
 
     @property
     def europe_start_time(self) -> str:
+        """Время запуска Европы"""
         return self.__europe_start_time
 
     @property
     def america_start_time(self) -> str:
+        """Время запуска Америки"""
         return self.__america_start_time
 
     @property
     def asia_start_time(self) -> str:
+        """Время запуска Азии"""
         return self.__asia_start_time
 
     @property
     def results_start_time(self) -> str:
+        """Время запуска сбора результатов"""
         return self.__results_start_time
 
     @property
     def retry_count(self) -> int:
+        """Количество повторов загрузки страницы"""
         return self.__retry_count
 
     @property
     def retry_period(self) -> int:
+        """Период между повторами загрузки страницы, сек"""
         return self.__retry_period
 
     @property
     def day_offset(self) -> int:
+        """Смещение дня для имени файла Excel, часы"""
         return self.__day_offset
     @property
     def scheduler_retry_count(self) -> int:
+        """Количество повторов региона при ошибке"""
         return self.__scheduler_retry_count
 
     @property
     def scheduler_retry_period(self) -> int:
+        """Период между повторами региона, сек"""
         return self.__scheduler_retry_period
 
     def __init__(self):
@@ -113,6 +137,7 @@ class Config:
             self.__element_load_timeout = int(g[ELEMENT_LOAD_TIMEOUT])
             self.__retry_count = int(g[RETRY_COUNT])
             self.__retry_period = int(g[RETRY_PERIOD])
+            self.__show_window = bool(g.get(SHOW_WINDOW, True))
 
             # Debug
             self.__log_in_console = bool(d[LOG_IN_CONSOLE])
@@ -142,6 +167,7 @@ class Config:
                     if ELEMENT_LOAD_TIMEOUT in gl: self.__element_load_timeout = int(gl[ELEMENT_LOAD_TIMEOUT])
                     if RETRY_COUNT in gl: self.__retry_count = int(gl[RETRY_COUNT])
                     if RETRY_PERIOD in gl: self.__retry_period = int(gl[RETRY_PERIOD])
+                    if SHOW_WINDOW in gl: self.__show_window = bool(gl[SHOW_WINDOW])
                 if 'debug' in data_local:
                     dl: dict[str, str] = data_local['debug']
                     if LOG_IN_CONSOLE in dl: self.__log_in_console = bool(dl[LOG_IN_CONSOLE])
@@ -157,5 +183,7 @@ class Config:
                     if DAY_OFFSET in sl: self.__day_offset = int(sl[DAY_OFFSET])
                     if 'retry' in sl:
                         sl_r: dict[str, str] = sl['retry']
-                        if SCHEDULER_RETRY_COUNT in sl_r: self.__scheduler_retry_count = int(sl_r[SCHEDULER_RETRY_COUNT])
-                        if SCHEDULER_RETRY_PERIOD in sl_r: self.__scheduler_retry_period = int(sl_r[SCHEDULER_RETRY_PERIOD])
+                        if SCHEDULER_RETRY_COUNT in sl_r:
+                            self.__scheduler_retry_count = int(sl_r[SCHEDULER_RETRY_COUNT])
+                        if SCHEDULER_RETRY_PERIOD in sl_r:
+                            self.__scheduler_retry_period = int(sl_r[SCHEDULER_RETRY_PERIOD])

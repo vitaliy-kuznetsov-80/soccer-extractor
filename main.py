@@ -13,10 +13,11 @@ from src.utils import Config, get_filename
 from src.utils import Logger
 from src.parcer import LinesParser
 from src.parcer import GamesParser
+from src.ui import Progress, STAGE_PAGE, STAGE_LINES, STAGE_GAMES
 from src.utils.logger import LOGS_FOLDER_NAME
 
 # Url списка линий
-url: str = 'line/soccer?ts=24'
+URL: str = 'line/soccer?ts=24'
 
 class Main:
     """Основной класс программы"""
@@ -26,14 +27,17 @@ class Main:
     __log: Logger
     __region_name: str
     __start_time: datetime
+    __progress: Progress
 
-    def __init__(self, region: RegionEnum):
+    def __init__(self, region: RegionEnum, progress: Progress | None = None):
         self.__region = region
         self.__region_name = str(self.__region.value)
         self.__conf = Config()
         self.__log = Logger(self.__conf, self.__region_name)
+        self.__progress = progress if progress is not None else Progress()
 
     def run(self, ):
+        """Парсинг региона"""
         self.__log.print('Старт: ' + self.__region_name.capitalize()  + f" в {datetime.now()}", True)
         self.__start_time = datetime.now()
 
@@ -41,11 +45,16 @@ class Main:
             # k_matrix_gold = load_from_json(self.__region, "assets/europe.json")
 
             # Получение страницы
-            self.__page = Page(url, self.__conf, self.__log)
+            self.__progress.start_stage(STAGE_PAGE)
+            self.__page = Page(URL,self.__conf, self.__log)
             self.__page.init('champs__sport')
+            self.__progress.finish_stage(STAGE_PAGE)
+            if self.__is_cancelled(): return
 
-            parce_result = ParceResultsDto(self.__region, self.__region_name, self.__page, self.__log, self.__conf, self.__page.container)
+            parce_result = ParceResultsDto(self.__region, self.__region_name, self.__page, self.__log, self.__conf,
+                                           self.__page.container)
 
+            self.__progress.start_stage(STAGE_LINES)
             game_loader = LinesParser(parce_result)
             game_loader.lost_lines() # Потерянные игры для всех регионов
 
@@ -56,10 +65,14 @@ class Main:
 
             # Дополнение объекта результата, линиями игр
             parce_result = game_loader.parce_result
+            self.__progress.finish_stage(STAGE_LINES, str(len(parce_result.lines)))
+            if self.__is_cancelled(): return
 
             # Парсинг игр
-            parce_games = GamesParser(parce_result)
-            parce_games.parce(self.__conf.only_game_id)
+            self.__progress.start_stage(STAGE_GAMES)
+            parce_games = GamesParser(parce_result, self.__progress)
+            game_count = parce_games.parce(self.__conf.only_game_id)
+            self.__progress.finish_stage(STAGE_GAMES, str(game_count))
 
             # Дополнение объекта результата коэффициентами игр
             # parce_result = parce_games.parce_result
@@ -81,6 +94,13 @@ class Main:
             self.__log.print('Конец: ' + self.__region_name.capitalize() + f" в {datetime.now()}", True)
             self.__log.print('Время работы: ' + str(end_time - self.__start_time), True)
 
+    def __is_cancelled(self) -> bool:
+        """Остановка пользователем"""
+        if self.__progress.is_cancelled():
+            self.__log.print('Остановлено пользователем', True)
+            return True
+        return False
+
     def __print_error(self):
         self.__log.print('\n- ОШИБКА - ', True)
 
@@ -91,4 +111,16 @@ class Main:
 
         for trace in trace_back:
             self.__log.print(
-                'File: {}, Line: {:d}, Func.Name: {}, Message: {}'.format(trace[0], trace[1], trace[2], trace[3]))
+                f'File: {trace.filename}, Line: {trace.lineno:d}, Func.Name: {trace.name}, Message: {trace.line}')
+
+def run_region(region: RegionEnum, title: str) -> None:
+    """Запуск региона. С окном прогресса, если включено в конфиге (general.show_window)"""
+    if not Config().show_window:
+        Main(region).run()
+        return
+
+    # Импорт здесь, чтобы tkinter не загружался при запуске без окна
+    from src.ui.progress_window import ProgressWindow # pylint: disable=import-outside-toplevel
+
+    error = ProgressWindow(title).run(lambda progress: Main(region, progress).run())
+    if error is not None: raise error

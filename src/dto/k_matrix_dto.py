@@ -1,3 +1,5 @@
+"""Матрица коэффициентов игры"""
+
 from dataclasses import dataclass
 
 from src.parcer.BothWillScore import BothWillScore
@@ -12,6 +14,7 @@ from src.parcer.WillScore1Time import WillScore1Time
 
 @dataclass
 class KMatrixDto:
+    """Коэффициенты игры по всем рынкам"""
     outcome: Outcome | None = None
     total: Total | None = None
     individual_total: IndividualTotal | None = None

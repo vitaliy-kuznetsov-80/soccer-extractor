@@ -43,7 +43,7 @@ def get_id(tag: WebElement, end_str: str = '') -> str:
     return ''
 
 def get_yesterday() -> datetime:
-    """"Вчерашняя дата без времени"""
+    """Вчерашняя дата без времени"""
     return datetime.today() - timedelta(days=1)
 
 def get_url_date(date: datetime) -> str:
@@ -66,6 +66,7 @@ def get_local_timezone_offset() -> float:
     return offset_hours
 
 def normalize_text(text: str) -> str:
+    """Нормализация текста для сравнения названий"""
     return text.strip().upper().replace(' ', '').replace('.', '').replace('-', '')
 
 def clean_text(value: str) -> str:

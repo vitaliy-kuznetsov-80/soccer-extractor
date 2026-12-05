@@ -1,5 +1,6 @@
-from main import Main
+"""Запуск парсинга Азии"""
+
+from main import run_region
 from src.dto.region_enum import RegionEnum
 
-main = Main(RegionEnum.ASIA)
-main.run()
+run_region(RegionEnum.ASIA, 'Азия')

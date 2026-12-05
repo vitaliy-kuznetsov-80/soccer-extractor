@@ -1,7 +1,7 @@
+"""Золотые коэффициенты"""
+
 import json
 from dataclasses import dataclass
-
-from src.dto.region_enum import RegionEnum
 
 type MatrixGoldRegionDto = dict[str, MatrixGoldDto]
 
@@ -18,20 +18,24 @@ def load_from_json(region_name: str) -> MatrixGoldRegionDto | None:
 
     except (FileNotFoundError, json.JSONDecodeError) as e:
         print(f"Ошибка загрузки JSON файла: {e}")
+        return None
 
 @dataclass
 class OutcomeGoldDto:
+    """Золотые коэффициенты исходов"""
     k_1: list[float] | None = None
     k_x: list[float] | None = None
     k_2: list[float] | None = None
 
 @dataclass
 class MBGoldDto:
+    """Золотые коэффициенты Меньше / Больше"""
     m: list[float] | None = None
     b: list[float] | None = None
 
 @dataclass
 class TotalGoldDto:
+    """Золотые коэффициенты тотала"""
     k_1_5: MBGoldDto | None = None
     k_2: MBGoldDto | None = None
     k_2_5: MBGoldDto | None = None
@@ -51,4 +55,3 @@ class MatrixGoldDto:
     # both_will_score: dict[str, list[float]]
     # will_score_1_time: dict[str, list[float]]
     # total_1time: dict[str, list[float]]
-

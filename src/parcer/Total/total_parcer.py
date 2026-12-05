@@ -1,14 +1,18 @@
+"""Тотал"""
+
 from dataclasses import dataclass
 
+from selenium.webdriver.remote.webelement import WebElement
+
 from src import Logger
+from src.parcer.Header import HeaderLine
 from ...dto.mb_dto import MB
 from ...dto.game_row_dto import GameRowsDto
 from ..parcer_utils import ParserUtils
-from src.parcer.Header import HeaderLine
-from selenium.webdriver.remote.webelement import WebElement
 
 @dataclass
 class Total:
+    """Коэффициенты тотала"""
     k_1_5: MB | None = None
     k_2: MB | None = None
     k_2_5: MB | None = None
@@ -37,6 +41,7 @@ class Total:
         if hl.total_key:
             header_total_key = 'k_' + hl.total_key.replace('.', '_') # приводим к виду ключа Dto
             setattr(result, header_total_key, MB(hl.total_m_value, hl.total_b_value))
-            log.print('     ' + hl.total_key + 'Мен: ' + str(hl.total_m_value) + ' | Бол: ' + str(hl.total_b_value) + ' [Заг]')
+            log.print('     ' + hl.total_key + 'Мен: ' + str(hl.total_m_value) +
+                      ' | Бол: ' + str(hl.total_b_value) + ' [Заг]')
 
         return result

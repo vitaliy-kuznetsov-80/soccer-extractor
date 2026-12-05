@@ -1,3 +1,5 @@
+"""Тестовый прогон: результаты и Европа без расписания"""
+
 from datetime import datetime
 import time
 

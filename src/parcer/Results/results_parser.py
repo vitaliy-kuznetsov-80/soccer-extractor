@@ -6,14 +6,14 @@ from selenium.common import NoSuchElementException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webelement import WebElement
 
-from ..utils import (Logger,
-                     RESULT_COMMENT,
-                     RESULT_FIRST_TIME_COLUMN_INDEX,
-                     RESULT_TOTAL_COLUMN_INDEX,
-                     ExcelManager,
-                     get_id
-                     )
 from src.page.page import Page
+from src.utils import (Logger,
+                       RESULT_COMMENT,
+                       RESULT_FIRST_TIME_COLUMN_INDEX,
+                       RESULT_TOTAL_COLUMN_INDEX,
+                       ExcelManager,
+                       get_id
+                       )
 
 @dataclass
 class _ResultDto:
@@ -48,11 +48,14 @@ class ResultParser:
         self.__em = ExcelManager()
         self.set_exist_data()
 
-    def parce_results(self, page: Page):
+    def parse_results(self, page: Page):
         """Парсит результаты игр
         Args:
             page: Объект страницы для парсинга
         """
+        a_tags = page.container.find_elements(By.CLASS_NAME, "re__link")
+        a_count = len(a_tags)
+        self.__log.print('Кол-во результатов: ' + str(a_count))
         for row in self.__rows:
             row_index, row_id = row
             target_a: WebElement  # type: ignore
@@ -68,15 +71,15 @@ class ResultParser:
             row_container = target_a.find_element(By.XPATH, '..//..') # Контейнер строки (назад на 2 родителя)
             result = _ResultDto()
             result.id = get_id(target_a).strip()
-            result.time = row_container.find_element(By.CLASS_NAME, 'results-event__time').text.strip()
+            result.time = row_container.find_element(By.CLASS_NAME, 're__time').text.strip()
             teams = target_a.text.split(' — ')
             result.team_1 = teams[0].strip()
             result.team_2 = teams[1].strip()
-            score = row_container.find_element(By.CLASS_NAME, 'results-event__score').text.strip()
+            score = row_container.find_element(By.CLASS_NAME, 're__score').text.strip()
 
             # Есть результаты
             if ':' in score:
-                sp = score.split(' (')
+                sp = score.split('(')
                 # Оба счёта
                 if len(sp) > 1:
                     result.total = sp[0].strip()
@@ -97,9 +100,12 @@ class ResultParser:
                              result.team_1 + ' | ' + result.team_2 + ' | ' +
                              result.first_time + ' | ' + result.total)
 
+        self.__log.print('Конец парсинга')
+
     def save(self) -> None:
         """Сохраняет результаты в Excel."""
         self.__em.save()
+        self.__log.print('Сохранили в Excel\n')
 
     # --- Private
 

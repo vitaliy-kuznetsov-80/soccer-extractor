@@ -4,8 +4,8 @@ from dataclasses import dataclass
 
 from selenium.webdriver.remote.webelement import WebElement
 
-from .Header import HeaderLine
 from src.dto.parce_results_dto import ParceResultsDto
+from .Header import HeaderLine
 from ..dto import KMatrixDto
 from ..utils import Logger
 from ..utils import ExcelManager
@@ -28,6 +28,7 @@ class SaveResultDto:
     row_index: int
 
 class ParamsParser:
+    """Парсинг коэффициентов игры и запись в Excel"""
     __log: Logger
     __parce_result: ParceResultsDto
     __line_id: str

@@ -1,0 +1,3 @@
+[     780ms] [ERROR] Failed to load resource: the server responded with a status of 404 () @ https://betcity.ru/ru/soccer:0
+[    7378ms] [WARNING] Manifest: property 'start_url' ignored, should be same origin as document. @ https://cdn.betcity.ru/assets/manifest.json?1:0
+[    7378ms] [WARNING] Manifest: property 'scope' ignored. Start url should be within scope of scope URL. @ https://cdn.betcity.ru/assets/manifest.json?1:0

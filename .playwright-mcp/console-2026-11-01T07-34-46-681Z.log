@@ -1,0 +1,45 @@
+[     902ms] [WARNING] Manifest: property 'start_url' ignored, should be same origin as document. @ https://cdn.betcity.ru/assets/manifest.json?1:0
+[     902ms] [WARNING] Manifest: property 'scope' ignored. Start url should be within scope of scope URL. @ https://cdn.betcity.ru/assets/manifest.json?1:0
+[     984ms] [WARNING] Manifest: property 'start_url' ignored, should be same origin as document. @ https://cdn.betcity.ru/assets/manifest.json?1:0
+[     984ms] [WARNING] Manifest: property 'scope' ignored. Start url should be within scope of scope URL. @ https://cdn.betcity.ru/assets/manifest.json?1:0
+[   31398ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   36412ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   36418ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   36425ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   41451ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   41458ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   41467ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   46484ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   46490ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   46498ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   51515ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   51526ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   51535ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   56559ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   56569ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   56581ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   61608ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   61616ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   61624ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   66648ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   66657ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   66670ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   71700ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   71709ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   71717ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   76729ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   76740ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   76747ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   81782ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   81798ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   81811ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   86916ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   86936ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   86956ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   91976ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   91982ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   91990ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   97010ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   97019ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[   97027ms] [WARNING] WARNING: Too many active WebGL contexts. Oldest context will be lost. @ https://cdn.betcity.ru/gib.1690f7d52fab8e6d.js:0
+[  111374ms] [ERROR] Failed to load resource: net::ERR_PROXY_CONNECTION_FAILED @ https://cdn.betcity.ru/static/flags/jp.svg:0

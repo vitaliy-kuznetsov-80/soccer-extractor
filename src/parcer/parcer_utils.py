@@ -1,3 +1,5 @@
+"""Общие методы парсинга таблиц рынков"""
+
 import typing as t
 
 from selenium.webdriver.common.by import By
@@ -10,6 +12,7 @@ from src.dto.game_row_dto import GameRowsDto
 from src.utils import clean_text
 
 class ParserUtils:
+    """Общие методы парсинга таблиц рынков"""
     @staticmethod
     def get_rows(dto: GameRowsDto, log: Logger) -> t.List[str]:
         """Парсинг строк таблицы блока"""

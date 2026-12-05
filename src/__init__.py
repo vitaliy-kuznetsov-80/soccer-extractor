@@ -1,3 +1,5 @@
+"""Пакет парсера коэффициентов"""
+
 from . import page
 
 from .utils import utils

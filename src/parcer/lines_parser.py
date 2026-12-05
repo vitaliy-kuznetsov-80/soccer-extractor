@@ -3,11 +3,11 @@
 from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.common.by import By
 
+from src.page.page import Page
 from ..dto import ParceResultsDto
 from ..dto.line_dto import LineDto
 from ..dto.region_enum import RegionEnum
 from ..utils import Logger, normalize_text, get_id, get_text_list
-from src.page.page import Page
 
 class LinesParser:
     """Загрузка игр линий"""
@@ -24,6 +24,7 @@ class LinesParser:
 
     @property
     def parce_result(self) -> ParceResultsDto:
+        """Результаты парсинга"""
         return self.__parce_result
 
     def lost_lines(self) -> None:
@@ -123,6 +124,11 @@ class LinesParser:
 
     def load_games_with_wait(self) -> None:
         """Загрузка игр для выбранных линий"""
+        # Ни одна линия не отмечена (не прошла белый/игнор-список) — показывать нечего, это штатно
+        if not self.__parce_result.lines:
+            self.__log.print('Игр не найдено')
+            return
+
         # Жмём "Показать" для отображения игр
         button_find = self.__container.find_element(By.CLASS_NAME, 'line__controls-button')
         self.__page.click(button_find)

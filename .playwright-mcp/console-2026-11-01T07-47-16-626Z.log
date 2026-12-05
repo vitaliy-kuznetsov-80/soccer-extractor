@@ -1,0 +1,4 @@
+[    1183ms] [WARNING] Manifest: property 'start_url' ignored, should be same origin as document. @ https://cdn.betcity.ru/assets/manifest.json?1:0
+[    1184ms] [WARNING] Manifest: property 'scope' ignored. Start url should be within scope of scope URL. @ https://cdn.betcity.ru/assets/manifest.json?1:0
+[   20433ms] [WARNING] Manifest: property 'start_url' ignored, should be same origin as document. @ https://cdn.betcity.ru/assets/manifest.json?1:0
+[   20433ms] [WARNING] Manifest: property 'scope' ignored. Start url should be within scope of scope URL. @ https://cdn.betcity.ru/assets/manifest.json?1:0

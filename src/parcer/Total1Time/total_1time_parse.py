@@ -1,30 +1,34 @@
 """Тотал 1 Тайм"""
 from dataclasses import dataclass
 
+from selenium.webdriver.remote.webelement import WebElement
+
 from src import Logger
 from ..parcer_utils import ParserUtils
 from ...dto.game_row_dto import GameRowsDto
 
-from selenium.webdriver.remote.webelement import WebElement
-
 @dataclass
 class Total1TimeExtra:
+    """Коэффициенты из таблицы «Доп. тоталы 1-й тайм»"""
     k_1b: float | None = None
     k_2b: float | None = None
 
 @dataclass
 class OutcomeByTime1t:
+    """Коэффициенты из таблицы «Исходы по таймам», блок «1-й тайм»"""
     k_1b: float | None = None
     k_1_5b: float | None = None
 
 @dataclass
 class Total1Time:
+    """Коэффициенты тотала 1 тайма"""
     k_1b: float | None = None
     k_1_5m: float | None = None
     k_2b: float | None = None
 
     @staticmethod
     def parse(el: WebElement, log: Logger) -> Total1Time:
+        """Парсинг тотала 1 тайма"""
         total_1time_extra = Total1Time.get_total_1time_extra(el, log)
         outcome_by_time_1t = Total1Time.get_outcome_by_time_1t(el, log)
 

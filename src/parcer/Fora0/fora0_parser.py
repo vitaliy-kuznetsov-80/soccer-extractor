@@ -2,20 +2,22 @@
 
 from dataclasses import dataclass
 
-from ..parcer_utils import ParserUtils
-from src import Logger
-from ...dto.game_row_dto import GameRowsDto
-from src.parcer.Header import HeaderLine
-
 from selenium.webdriver.remote.webelement import WebElement
+
+from src import Logger
+from src.parcer.Header import HeaderLine
+from ..parcer_utils import ParserUtils
+from ...dto.game_row_dto import GameRowsDto
 
 @dataclass
 class Fora0:
+    """Коэффициенты форы 0"""
     k_1: float | None = None
     k_2: float | None = None
 
     @staticmethod
     def parse(elem: WebElement, hl: HeaderLine, log: Logger) -> Fora0:
+        """Парсинг форы 0. Из таблицы, иначе из заголовка"""
         # Берём из заголовка
         fora_1 = hl.fora1_0_value
         fora_2 = hl.fora2_0_value

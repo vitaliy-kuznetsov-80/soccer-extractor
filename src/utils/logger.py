@@ -1,3 +1,5 @@
+"""Логгер в консоль или файл"""
+
 import logging
 import os
 from logging import Logger as DefLogger, FileHandler
@@ -49,6 +51,7 @@ class Logger:
         return  os.path.join(LOGS_FOLDER_NAME, filename + '_' + postfix + '.log')
 
     def print(self, value: str, in_console: bool = False):
+        """Запись в лог"""
         self.__log.info(value)
 
         if self.__conf.log_in_console:

@@ -1,3 +1,5 @@
+"""Игра"""
+
 from dataclasses import dataclass
 
 from src.dto.k_matrix_dto import KMatrixDto

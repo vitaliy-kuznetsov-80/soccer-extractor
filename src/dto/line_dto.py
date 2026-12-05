@@ -1,3 +1,5 @@
+"""Линия (чемпионат)"""
+
 from dataclasses import dataclass, field
 
 from src.dto.game_dto import GameDto

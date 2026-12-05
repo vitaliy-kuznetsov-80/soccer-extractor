@@ -2,19 +2,21 @@
 
 from dataclasses import dataclass
 
-from ..parcer_utils import ParserUtils
-from src import Logger
-from ...dto.game_row_dto import GameRowsDto
-
 from selenium.webdriver.remote.webelement import WebElement
+
+from src import Logger
+from ..parcer_utils import ParserUtils
+from ...dto.game_row_dto import GameRowsDto
 
 @dataclass
 class BothWillScore:
+    """Коэффициенты «Обе забьют»"""
     yes: float | None = None
     no: float | None = None
 
     @staticmethod
     def parse(element: WebElement, log: Logger) -> BothWillScore:
+        """Парсинг «Обе забьют»"""
         dto = GameRowsDto(element, 'Обе забьют', 2)
         rows = ParserUtils.get_rows(dto, log)
 

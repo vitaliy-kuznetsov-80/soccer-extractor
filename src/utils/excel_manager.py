@@ -1,3 +1,5 @@
+"""Работа с файлами Excel (.xls)"""
+
 from pathlib import Path
 import os
 from datetime import datetime, timedelta
@@ -19,6 +21,7 @@ style_def = easyxf('font: name Calibri')
 RESULTS_FOLDER_NAME = 'results'
 
 class ExcelManager:
+    """Чтение и запись Excel с коэффициентами"""
     __filename: str
     __sheet: Worksheet
     __wb_sheet: Sheet
@@ -35,7 +38,7 @@ class ExcelManager:
         # Удаляем файл лога, если с таким-же именем
         if os.path.exists(self.__filename): os.remove(self.__filename)
 
-        """Открытие шаблона Excel и создание копии"""
+        # Открытие шаблона Excel и создание копии
         self.__rb: Book = open_workbook('assets/' + filename, formatting_info=True)
         self.__wb = copy(self.__rb)
         self.__wb.set_colour_RGB(0x21, 255, 150, 150)
@@ -51,9 +54,11 @@ class ExcelManager:
         self.__sheet = self.__wb.get_sheet(0)  # Первая книга
 
     def get_row_count(self) -> int:
+        """Количество строк в листе"""
         return len(self.__sheet.get_rows())
 
     def get_rows(self) -> list[tuple[int, str]]:
+        """Строки игр без результатов: (индекс строки, id игры)"""
         rows: list[tuple[int, str]] = []
         for row_index in range(self.get_row_count()):
             if row_index < 2: continue
@@ -74,6 +79,7 @@ class ExcelManager:
         return game_ids
 
     def save(self):
+        """Сохранение файла"""
         self.__wb.save(self.__filename)
 
     def write_empty_cell(self, row: int, col:int):
@@ -81,6 +87,7 @@ class ExcelManager:
         self.__sheet.write(row, col, '', style_empty_cell)
 
     def write(self, row: int, col:int, value: str):
+        """Запись строки в ячейку. Пустое значение - закрашенная ячейка"""
         if value:
             self.__sheet.write(row, col, value, style_def)
         else:
@@ -114,10 +121,12 @@ class ExcelManager:
 
     @staticmethod
     def get_yesterday_filename() -> str:
+        """Имя файла за вчера"""
         return ExcelManager.get_filename_by_date(get_yesterday())
 
     @staticmethod
     def get_today_filename(day_offset: int = 0) -> str:
+        """Имя файла за сегодня с учётом смещения дня"""
         time_delta = timedelta(hours=day_offset)
         current_date_time = datetime.now() + time_delta
 
