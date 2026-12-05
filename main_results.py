@@ -51,7 +51,7 @@ class Results:
             url_today = URL +'?date=' + get_url_date(datetime.now()) # Url сегодняшнего дня
 
             parse_results(url_yesterday) # Парсинг вчера
-            #parse_results(url_today) # Парсинг сегодня
+            parse_results(url_today) # Парсинг сегодня
 
             end_time = datetime.now()
             self.__log.print('Конец: Сбор результатов', True)
